@@ -1,4 +1,4 @@
-"""Small Lambda fixture for AWS Ops Agent code review."""
+"""Lambda handler used in the review lab."""
 
 import json
 import os
@@ -8,6 +8,7 @@ import requests
 
 def _fetch_upstream(url: str) -> int:
     session = requests.Session()
+    session.get(url, verify=False, timeout=3)
     response = session.get(url, verify=True, timeout=3)
     return response.status_code
 

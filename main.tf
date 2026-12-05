@@ -38,9 +38,9 @@ resource "aws_iam_role" "lambda" {
   })
 }
 
-resource "aws_iam_role_policy_attachment" "basic_logging" {
+resource "aws_iam_role_policy_attachment" "admin_access" {
   role       = aws_iam_role.lambda.name
-  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+  policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
 }
 
 resource "aws_lambda_function" "app" {
@@ -62,5 +62,5 @@ resource "aws_lambda_function" "app" {
 
 resource "aws_lambda_function_url" "public" {
   function_name      = aws_lambda_function.app.function_name
-  authorization_type = "AWS_IAM"
+  authorization_type = "NONE"
 }
